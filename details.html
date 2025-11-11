@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Moshina tafsilotlari — AutoMarket</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container nav">
+			<a class="logo" href="index.html">AutoMarket</a>
+			<nav class="navbar">
+				<a href="index.html" class="nav-link">Bosh sahifa</a>
+				<a href="add.html" class="nav-link">E’lon qo‘shish</a>
+				<a href="contact.html" class="nav-link">Aloqa</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<a class="back-link" href="index.html">← Orqaga</a>
+		<section id="detailsSection" class="details"></section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© <span id="yearNow"></span> AutoMarket.</p>
+			<div class="footer-links">
+				<a href="index.html">Bosh sahifa</a>
+				<a href="add.html">E’lon qo‘shish</a>
+				<a href="contact.html">Aloqa</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		// Tafsilotlar sahifasi: URL dan id olib, mos e'lonni ko'rsatish
+		document.addEventListener('DOMContentLoaded', () => {
+			const target = document.getElementById('detailsSection');
+			const params = new URLSearchParams(location.search);
+			const id = params.get('id');
+			const cars = getCars();
+			const car = cars.find(c => String(c.id) === String(id));
+
+			if (!car) {
+				target.innerHTML = '<div class="empty">E’lon topilmadi.</div>';
+			} else {
+				target.innerHTML = `
+					<div class="details-card">
+						<img class="details-image" src="${escapeHtml(car.image || getPlaceholderImage())}" alt="${escapeHtml(car.model)}" />
+						<div class="details-body">
+							<h1 class="details-title">${escapeHtml(car.model)}</h1>
+							<div class="details-meta">
+								<span><strong>Narxi:</strong> ${formatPrice(car.price)}</span>
+								<span><strong>Yili:</strong> ${car.year}</span>
+								<span><strong>Yurishi:</strong> ${formatKm(car.km)}</span>
+							</div>
+							<p class="details-desc">${escapeHtml(car.description || 'Tavsif mavjud emas')}</p>
+							<div class="details-actions">
+								<button class="btn btn-primary" onclick="alert('Moshina sotib olindi!')">Sotib olish</button>
+								<a class="btn btn-outline" href="index.html">Bosh sahifaga qaytish</a>
+							</div>
+						</div>
+					</div>
+				`;
+			}
+			document.getElementById('yearNow').textContent = new Date().getFullYear();
+		});
+	</script>
+</body>
+</html>
+
+

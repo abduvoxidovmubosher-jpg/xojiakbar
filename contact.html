@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Aloqa — AutoMarket</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container nav">
+			<a class="logo" href="index.html">AutoMarket</a>
+			<nav class="navbar">
+				<a href="index.html" class="nav-link">Bosh sahifa</a>
+				<a href="add.html" class="nav-link">E’lon qo‘shish</a>
+				<a href="contact.html" class="nav-link active">Aloqa</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="form-section">
+			<h1>Biz bilan bog‘laning</h1>
+			<form id="contactForm" class="form">
+				<div class="form-row">
+					<label for="name">Ism</label>
+					<input id="name" class="input" type="text" placeholder="Ismingiz" required />
+				</div>
+				<div class="form-row">
+					<label for="email">Email</label>
+					<input id="email" class="input" type="email" placeholder="email@misol.uz" required />
+				</div>
+				<div class="form-row">
+					<label for="message">Xabar</label>
+					<textarea id="message" class="input" rows="5" placeholder="Xabaringiz..." required></textarea>
+				</div>
+				<div class="form-actions">
+					<button type="submit" class="btn btn-primary">Yuborish</button>
+				</div>
+			</form>
+			<p class="muted small">Forma test maqsadida ishlaydi (back-end yo‘q).</p>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© <span id="yearNow"></span> AutoMarket.</p>
+			<div class="footer-links">
+				<a href="index.html">Bosh sahifa</a>
+				<a href="add.html">E’lon qo‘shish</a>
+				<a href="contact.html">Aloqa</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		// Aloqa formasi: faqat xabar ko'rsatish
+		document.addEventListener('DOMContentLoaded', () => {
+			document.getElementById('yearNow').textContent = new Date().getFullYear();
+			document.getElementById('contactForm').addEventListener('submit', (e) => {
+				e.preventDefault();
+				alert('Xabaringiz yuborildi! Tez orada siz bilan bog‘lanamiz.');
+				e.target.reset();
+			});
+		});
+	</script>
+</body>
+</html>
+
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bosh sahifa — Avto E’lonlar</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container nav">
+			<a class="logo" href="index.html">AutoMarket</a>
+			<nav class="navbar">
+				<a href="index.html" class="nav-link active">Bosh sahifa</a>
+				<a href="add.html" class="nav-link">E’lon qo‘shish</a>
+				<a href="contact.html" class="nav-link">Aloqa</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="hero">
+			<h1 class="hero-title">Yangi va ishlatilgan moshinalar</h1>
+			<p class="hero-subtitle">Siz uchun eng qulay narxlar va takliflar</p>
+			<div class="search-bar">
+				<input id="searchInput" class="input" type="text" placeholder="Model, yil yoki narx bo‘yicha qidiring..." />
+				<select id="sortSelect" class="input">
+					<option value="recommended">Tavsiya etilgan</option>
+					<option value="priceAsc">Narx: arzondan qimmatra</option>
+					<option value="priceDesc">Narx: qimmatdan arzon</option>
+					<option value="yearDesc">Yil: yangi avval</option>
+					<option value="kmAsc">Yurishi: kamdan ko‘pga</option>
+				</select>
+			</div>
+		</section>
+
+		<section>
+			<div id="cardsGrid" class="cards-grid"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© <span id="yearNow"></span> AutoMarket. Barcha huquqlar himoyalangan.</p>
+			<div class="footer-links">
+				<a href="index.html">Bosh sahifa</a>
+				<a href="add.html">E’lon qo‘shish</a>
+				<a href="contact.html">Aloqa</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		// Bosh sahifa: qidiruv, saralash va kartalarni ko'rsatish
+		document.addEventListener('DOMContentLoaded', () => {
+			const grid = document.getElementById('cardsGrid');
+			const searchInput = document.getElementById('searchInput');
+			const sortSelect = document.getElementById('sortSelect');
+
+			// Dastlabki render
+			const all = getCars();
+			renderCars(grid, all);
+
+			// Qidiruv bo'yicha filtrlash
+			searchInput.addEventListener('input', () => {
+				const q = searchInput.value.trim();
+				const filtered = filterCars(getCars(), q);
+				const sorted = sortCars(filtered, sortSelect.value);
+				renderCars(grid, sorted);
+			});
+
+			// Saralash
+			sortSelect.addEventListener('change', () => {
+				const q = searchInput.value.trim();
+				const filtered = filterCars(getCars(), q);
+				const sorted = sortCars(filtered, sortSelect.value);
+				renderCars(grid, sorted);
+			});
+
+			document.getElementById('yearNow').textContent = new Date().getFullYear();
+		});
+	</script>
+</body>
+</html>
+
+

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>E’lon qo‘shish — AutoMarket</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container nav">
+			<a class="logo" href="index.html">AutoMarket</a>
+			<nav class="navbar">
+				<a href="index.html" class="nav-link">Bosh sahifa</a>
+				<a href="add.html" class="nav-link active">E’lon qo‘shish</a>
+				<a href="contact.html" class="nav-link">Aloqa</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="form-section">
+			<h1>Yangi e’lon qo‘shish</h1>
+			<form id="addForm" class="form">
+				<div class="form-row">
+					<label for="model">Model</label>
+					<input id="model" class="input" type="text" placeholder="Masalan: Chevrolet Malibu" required />
+				</div>
+				<div class="form-row">
+					<label for="price">Narx (so‘m)</label>
+					<input id="price" class="input" type="number" min="0" placeholder="Masalan: 180000000" required />
+				</div>
+				<div class="form-row">
+					<label for="year">Yil</label>
+					<input id="year" class="input" type="number" min="1980" max="2100" placeholder="Masalan: 2021" required />
+				</div>
+				<div class="form-row">
+					<label for="km">Yurishi (km)</label>
+					<input id="km" class="input" type="number" min="0" placeholder="Masalan: 35000" required />
+				</div>
+				<div class="form-row">
+					<label for="image">Rasm URL</label>
+					<input id="image" class="input" type="url" placeholder="https://..." />
+				</div>
+				<div class="form-row">
+					<label for="description">Qisqacha tavsif</label>
+					<textarea id="description" class="input" rows="4" placeholder="Holati, komplektatsiyasi va boshqalar..."></textarea>
+				</div>
+				<div class="form-actions">
+					<button type="submit" class="btn btn-primary">E’lonni saqlash</button>
+					<a class="btn btn-outline" href="index.html">Bekor qilish</a>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© <span id="yearNow"></span> AutoMarket.</p>
+			<div class="footer-links">
+				<a href="index.html">Bosh sahifa</a>
+				<a href="add.html">E’lon qo‘shish</a>
+				<a href="contact.html">Aloqa</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		// E'lon qo'shish formasi: saqlash va bosh sahifaga o'tish
+		document.addEventListener('DOMContentLoaded', () => {
+			document.getElementById('yearNow').textContent = new Date().getFullYear();
+			const form = document.getElementById('addForm');
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const model = document.getElementById('model').value.trim();
+				const price = Number(document.getElementById('price').value);
+				const year = Number(document.getElementById('year').value);
+				const km = Number(document.getElementById('km').value);
+				const image = document.getElementById('image').value.trim();
+				const description = document.getElementById('description').value.trim();
+
+				if (!model || price < 0 || year < 1980 || km < 0) {
+					alert('Iltimos, ma’lumotlarni to‘g‘ri kiriting.');
+					return;
+				}
+
+				const newCar = {
+					id: generateId(),
+					model,
+					price,
+					year,
+					km,
+					image: image || getPlaceholderImage(),
+					description
+				};
+				addCar(newCar);
+				alert('E’lon muvaffaqiyatli qo‘shildi!');
+				location.href = 'index.html';
+			});
+		});
+	</script>
+</body>
+</html>
+
+
